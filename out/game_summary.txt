@@ -1,0 +1,26 @@
+============================================================
+              THE LAST TRAIN - GAME SUMMARY REPORT          
+============================================================
+Outcome         : VICTORY
+Final Score     : 520 points
+Remaining Energy: 3 / 100
+Remaining Time  : 7 / 50
+============================================================
+                     MISSION CHECKLIST                      
+============================================================
+ [X] Collect Master Key
+ [X] Find Clue Digit 4
+ [X] Find Clue Digit 2
+ [X] Find Clue Digit 7
+ [X] Unlock Cabinet in F5-R1
+ [X] Collect Train Key
+ [X] Collect Fuse
+ [X] Install Fuse in Control Panel (F3-R4)
+ [X] Collect Lift Pass
+ [X] Activate Lift 2
+ [X] Rescue Stranded Passenger
+ [X] Collect Cat Carrier
+ [X] Secure Cat in Carrier
+ [X] Prepare Train for Departure
+ [X] Mission Victory
+============================================================

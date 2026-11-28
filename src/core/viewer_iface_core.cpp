@@ -14,7 +14,7 @@ void renderDashboard(int playerFloor,int playerRoom,int energy,int time,int scor
 cout<<"============================================================"<<endl;
 cout<<"                      PLAYER DASHBOARD                      "<<endl;
 cout<<"============================================================"<<endl;
-cout<<"Location: Floor "<<playerFloor<<", Room "<<playerRoom<<" (\033[1;32m[P]\033[0m)"<<endl;
+cout<<"Location: Floor "<<playerFloor<<", Room "<<playerRoom<<" (\033[1;33m[P]\033[0m)"<<endl;
 cout<<"Energy : "<<energy<<" / "<<MAX_ENERGY<<" | TIme : "<<time<<" / "<<MAX_TIME<<" | Score : "<<score<<endl;
 cout<<" Emergency Trips Left on Lift 2: "<<emergencyTripsLeft<<endl;
 cout<<" Inventory ("<<inventoryCount<<"/"<<MAX_INVENTORY_CAPACITY<< "): ";
