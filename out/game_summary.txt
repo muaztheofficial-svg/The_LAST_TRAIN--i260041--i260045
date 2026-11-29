@@ -2,13 +2,13 @@
               THE LAST TRAIN - GAME SUMMARY REPORT          
 ============================================================
 Outcome         : DEFEAT
-Final Score     : 10 points
-Remaining Energy: 86 / 100
-Remaining Time  : 41 / 50
+Final Score     : 0 points
+Remaining Energy: 26 / 100
+Remaining Time  : 0 / 50
 ============================================================
                      MISSION CHECKLIST                      
 ============================================================
- [X] Collect Master Key
+ [ ] Collect Master Key
  [ ] Find Clue Digit 4
  [ ] Find Clue Digit 2
  [ ] Find Clue Digit 7
