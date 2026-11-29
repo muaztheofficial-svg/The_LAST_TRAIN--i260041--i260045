@@ -11,11 +11,11 @@ static const char (*s_roomEntities)[ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM]= nul
 
 void renderDashboard(int playerFloor,int playerRoom,int energy,int time,int score,const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,int emergencyTripsLeft)
 {
-cout<<"============================================================"<<endl;
-cout<<"                      PLAYER DASHBOARD                      "<<endl;
-cout<<"============================================================"<<endl;
-cout<<"Location: Floor "<<playerFloor<<", Room "<<playerRoom<<" (\033[1;33m[P]\033[0m)"<<endl;
-cout<<"Energy : "<<energy<<" / "<<MAX_ENERGY<<" | TIme : "<<time<<" / "<<MAX_TIME<<" | Score : "<<score<<endl;
+cout<<"\033[1;33m============================================================\033[0m"<<endl;
+cout<<"\033[1;33m                      PLAYER DASHBOARD                      \033[0m"<<endl;
+cout<<"\033[1;33m============================================================\033[0m"<<endl;
+cout<<"Location: Floor "<<playerFloor<<", Room "<<playerRoom<<" (\033[1;32m[P]\033[0m)"<<endl;
+cout<<"Energy : \033[38;5;208m"<<energy<<" / "<<MAX_ENERGY<< "\033[0m" <<" | TIme : \033[38;5;208m"<<time<<" / "<<MAX_TIME<< "\033[0m" <<" | Score : \033[1;36m" << score << "\033[0m" << endl;
 cout<<" Emergency Trips Left on Lift 2: "<<emergencyTripsLeft<<endl;
 cout<<" Inventory ("<<inventoryCount<<"/"<<MAX_INVENTORY_CAPACITY<< "): ";
 if (inventoryCount==0)
@@ -26,15 +26,15 @@ else
 cout<<"[ ";
 for (int i=0;i<inventoryCount;i++)
 {
-cout<<inventory[i]<<" ( "<<getEntityName(inventory[i])<<")";
+cout<<"\033[38;5;208m"<<inventory[i]<<"\033[0m ("<<getEntityName(inventory[i])<<")";
 if (i<inventoryCount-1)
 cout<<", ";}
 cout<<" ]"<<endl;}
-cout<<"============================================================"<<endl;}
+cout<<"\033[1;33m============================================================\033[0m"<<endl;}
 void renderRoomDetails(int floor,int room,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount)
 {
 s_roomEntities = roomEntities;
-cout<<"--- Current Room: F"<<floor<<"-R"<<room<<" ---"<<endl;
+cout<<"\033[1;36m--- Current Room: F"<<floor<<"-R"<<room<<" ---\033[0m"<<endl;
 if (entityCount<=0)
 {
 cout<<" Items Present: None"<<endl;}
@@ -46,14 +46,13 @@ int r=room-1;
 for (int i=0;i<entityCount;i++)
 {
 char symbol=roomEntities[f][r][i];
-cout<<"   - ["<<symbol<<"] "<<getEntityName(symbol)<<endl;}}}
+cout<<"   - [\033[38;5;208m"<<symbol<<"\033[0m] \033[38;5;208m"<<getEntityName(symbol)<<"\033[0m"<<endl;}}}
 // Terminal UI and dashboard rendering using primitive parameters
 //Muaz's two functions below:
 
 //i used an ANSI escape sequence to turn the player green for better visibility
 void renderAsciiBuilding(int playerFloor, int playerRoom) {
-    cout<< "\n--- Building Layout (\033[1;33m[P]\033[0m = Your Current Location) ---\n";
-    ifstream file("data/building.txt");
+    cout<< "\n\033[1;36m--- Building Layout (\033[1;32m[P]\033[1;36m = Your Current Location) ---\033[0m\n";    ifstream file("data/building.txt");
     if(!file.is_open()) {
         cout << "Error opening file for Rendering the map\n";
         return;
@@ -67,7 +66,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom) {
 
     //making a string variable to look for the players location
     string targetLabel= "F" + to_string(playerFloor) + "-R" + to_string(playerRoom);
-    string playerMarker = "\033[1;33m[P]  \033[0m";
+    string playerMarker = "\033[1;32m[P]  \033[0m";
     int lineIndex=14-3*(playerFloor-1); //this formula gives the line where floors and rooms are written for index(0-4)
 
     int position = line[lineIndex].find(targetLabel);
@@ -108,13 +107,15 @@ void renderAsciiBuilding(int playerFloor, int playerRoom) {
     }
     
     for(int i=0;i<17;i++) {
+        if(i==0) {
+            cout<<"\033[1;33m"<<line[i]<<"\033[0m"<<endl; continue;}
         cout<<line[i]<<endl;
     }
 }
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) {
-    cout <<endl<<"============================================================"<<endl;
-    cout << "                   OBJECTIVES CHECKLIST                     "<<endl;
-    cout << "============================================================"<<endl;
+    cout <<endl<<"\033[1;33m============================================================\033[0m"<<endl;
+    cout << "\033[1;33m                   OBJECTIVES CHECKLIST                     \033[0m"<<endl;
+    cout <<"\033[1;33m============================================================\033[0m"<<endl;
 
     string descriptions[NUM_OBJECTIVES] = {
     "Collect Master Key","Find Clue Digit 4",
@@ -131,5 +132,5 @@ void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) {
         else cout<<"[ ]";
         cout<<descriptions[i]<<endl;
     }
-    cout << "============================================================"<<endl;
+    cout << "\033[1;33m============================================================\033[0m"<<endl;
 }

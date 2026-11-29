@@ -470,7 +470,7 @@ string dummy;
 getline(cin, dummy);}
 else if (command=="HELP" || command=="help")
 {
-cout<<endl<<"================== COMMAND LIST =================="<<endl;
+cout<<endl<<"\n\033[1;33m================== COMMAND LIST ==================\n\033[0m"<<endl;
 cout<<endl<<"  MOVE <floor> <room>   - Move to adjacent room, stairs, or lift"<<endl;
 cout<<"  INSPECT               - Examine current room forclues and items"<<endl;
 cout<<"  COLLECT <symbol>      - Pick up an item from the floor into inventory"<<endl;
@@ -482,7 +482,7 @@ cout<<"  HELP                  - Display this help message"<<endl;
 cout<<"  QUIT                  - Exit simulation"<<endl;
 cout<<"  SAVE                  - Save current game state to out/savegame.txt"<<endl;
 cout<<"  LOAD                  - Load saved game state from out/savegame.txt"<<endl;
-cout<<"=================================================="<<endl;
+cout<<"\n\033[1;33m==================================================\n\033[0m"<<endl;
 cout<<"Press Enter to return to dashboard...";
 cin.ignore();
 string dummy;
@@ -510,28 +510,28 @@ renderDashboard(playerFloor,playerRoom,energy,time,score,inventory,inventoryCoun
 renderAsciiBuilding(playerFloor,playerRoom);
 
 if(objectives[OBJ_MISSION_WON]) {
-    cout << "\n============================================================\n";
-        cout << "               *** MISSION ACCOMPLISHED! ***                \n";
-        cout << "============================================================\n";
+    cout << "\n\033[1;33m============================================================\033[0m\n";
+        cout << "\033[1;33m               *** MISSION ACCOMPLISHED! ***                \033[0m\n";
+        cout << "\033[1;33m============================================================\033[0m\n";
         cout << " Congratulations! You successfully rescued the passenger,\n";
         cout << " secured the stranded cat, prepared the engine, and departed\n";
         cout << " aboard The Last Train before disaster struck!\n";
         cout << " FINAL SCORE: " << score << " POINTS\n";
         cout << " Remaining Energy: " << energy << " | Remaining Time: " << time << "\n";
         cout << " Session summary report saved to out/game_summary.txt\n";
-        cout << "============================================================\n";
+        cout << "\033[1;33m============================================================\033[0m\n";
 }
 else if (objectives[OBJ_MISSION_FAILED] || energy <= 0 || time <= 0) {
-        cout << "\n============================================================\n";
-        cout << "                   *** MISSION FAILED ***                   \n";
-        cout << "============================================================\n";
+        cout << "\n\033[1;33m============================================================\033[0m\n";
+        cout << "\033[1;33m                   *** MISSION FAILED ***                   \033[0m\n";
+        cout << "\033[1;33m============================================================\033[0m\n";
         
         if (energy <= 0) cout << " Defeat: You ran out of energy!\n";
         else cout << " Defeat: You ran out of time!\n";
 
         cout << " FINAL SCORE: " << score << " POINTS\n";
         cout << " Session summary report saved to out/game_summary.txt\n";
-        cout << "============================================================\n";
+        cout << "\033[1;33m============================================================\033[0m\n";
     } 
 else {
         cout << "\nSession summary report saved to out/game_summary.txt\n";
